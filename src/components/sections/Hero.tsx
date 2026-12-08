@@ -11,12 +11,19 @@ export default function Hero() {
   const line3Ref   = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
+    const lines = [line1Ref.current, line2Ref.current, line3Ref.current];
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set([counterRef.current, bottomRef.current], { opacity: 1, y: 0 });
+      gsap.set(lines, { y: "0%" });
+      return;
+    }
+
     const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
     tl.from(counterRef.current, {
         opacity: 0, y: 10, duration: 0.6, delay: 0.5,
       })
-      .to([line1Ref.current, line2Ref.current, line3Ref.current], {
+      .to(lines, {
         y: "0%", duration: 1.1, stagger: 0.13,
       }, "-=0.3")
       .from(bottomRef.current, {
@@ -38,6 +45,14 @@ export default function Hero() {
         overflow:       "hidden",
       }}
     >
+      <div aria-hidden="true" className="hero-art">
+        <div className="hero-art-ring hero-art-ring-outer" />
+        <div className="hero-art-ring hero-art-ring-inner" />
+        <div className="hero-art-core"><span>PS</span></div>
+        <i className="hero-art-spark hero-art-spark-one" />
+        <i className="hero-art-spark hero-art-spark-two" />
+      </div>
+
       {/* big bg text */}
       <div
         style={{
@@ -46,14 +61,15 @@ export default function Hero() {
           right:         "-2%",
           transform:     "translateY(-50%)",
           fontFamily:    "Syne, sans-serif",
-          fontSize:      "28vw",
+          fontSize:      "32vw",
           fontWeight:    800,
-          color:         "var(--surface)",
+          color:         "var(--text)",
           lineHeight:    1,
           pointerEvents: "none",
           userSelect:    "none",
           letterSpacing: "-0.05em",
           zIndex:        0,
+          opacity:       0.035,
         }}
       >
         FS
@@ -63,6 +79,7 @@ export default function Hero() {
         {/* counter */}
         <p
           ref={counterRef}
+          className="hero-counter"
           style={{
             fontSize:      "11px",
             color:         "var(--muted)",
@@ -75,9 +92,10 @@ export default function Hero() {
 
         {/* title */}
         <h1
+          className="hero-title"
           style={{
             fontFamily:    "Syne, sans-serif",
-            fontSize:      "clamp(3.5rem, 10vw, 8rem)",
+            fontSize:      "clamp(4rem, 12vw, 11rem)",
             fontWeight:    800,
             lineHeight:    0.95,
             letterSpacing: "-0.03em",
@@ -92,7 +110,7 @@ export default function Hero() {
               text: (
                 <>
                   that{" "}
-                  <span style={{ color: "var(--accent)" }}>matter.</span>
+                  <span className="hero-accent-word">matter.</span>
                 </>
               ),
             },
@@ -103,6 +121,7 @@ export default function Hero() {
             >
               <span
                 ref={line.ref}
+                className={`hero-title-line hero-title-line-${i + 1}`}
                 style={{ display: "block", transform: "translateY(110%)" }}
               >
                 {line.text}

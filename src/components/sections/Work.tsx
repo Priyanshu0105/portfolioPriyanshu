@@ -98,10 +98,10 @@ export default function Work() {
             data-hover
             style={{
               display:             "grid",
-              gridTemplateColumns: "60px 1fr auto",
-              gap:                 "2rem",
+              gridTemplateColumns: "60px minmax(0, 1fr) auto",
+              gap:                 "1.25rem",
               alignItems:          "center",
-              padding:             "2rem 0",
+              padding:             "2.5rem 1.5rem",
               borderTop:           "1px solid var(--border-col)",
               textDecoration:      "none",
               color:               "var(--text)",
@@ -137,6 +137,10 @@ export default function Work() {
               }}
             />
 
+            <div aria-hidden="true" className={`project-artwork project-artwork-${proj.num === "01" ? "monster" : proj.num === "02" ? "repowind" : "commerce"}`}>
+              <span className="project-artwork-label">{proj.num} / {proj.year}</span>
+            </div>
+
             <span
               className="p-num"
               style={{
@@ -150,7 +154,7 @@ export default function Work() {
               {proj.num}
             </span>
 
-            <div>
+            <div className="project-copy">
               <h3 style={{
                 fontFamily:    "Syne, sans-serif",
                 fontSize:      "clamp(1.1rem, 2vw, 1.6rem)",
@@ -163,7 +167,7 @@ export default function Work() {
               <p style={{ color: "var(--muted)", fontSize: "12px", marginBottom: "10px" }}>
                 {proj.desc}
               </p>
-              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+              <div className="project-tags" style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                 {proj.tags.map((tag) => (
                   <span
                     key={tag}
