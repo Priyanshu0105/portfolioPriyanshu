@@ -2,10 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { useTheme } from "@/hooks/useTheme";
 
 export default function Nav() {
-  const { theme, toggle } = useTheme();
   const [scrolled, setScrolled]   = useState(false);
   const [hidden, setHidden]       = useState(false);
   const lastScrollY               = useRef(0);
@@ -74,7 +72,7 @@ export default function Nav() {
       {/* links */}
       <ul ref={linksRef}
         className="nav-links"
-        style={{ display: "flex", gap: "2.5rem", listStyle: "none", marginLeft: "auto" , marginRight: "3rem"}}>
+        style={{ display: "flex", gap: "2.5rem", listStyle: "none", marginLeft: "auto" }}>
         {navLinks.map((link) => (
           <li key={link}>
             <a
@@ -94,27 +92,6 @@ export default function Nav() {
         ))}
       </ul>
 
-      {/* theme toggle */}
-      <button
-        onClick={toggle}
-        data-hover
-        style={{
-          background: "none", border: "1px solid var(--border-col)",
-          borderRadius: "2px", padding: "6px 14px", color: "var(--muted)",
-          fontSize: "11px", letterSpacing: "0.1em", cursor: "none",
-          transition: "border-color 0.2s, color 0.2s",
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.borderColor = "var(--accent)";
-          e.currentTarget.style.color = "var(--accent)";
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.borderColor = "var(--border-col)";
-          e.currentTarget.style.color = "var(--muted)";
-        }}
-      >
-        {theme === "dark" ? "☀ light" : "◑ dark"}
-      </button>
     </nav>
   );
 }
