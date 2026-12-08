@@ -45,34 +45,9 @@ export default function Hero() {
         overflow:       "hidden",
       }}
     >
-      <div aria-hidden="true" className="hero-art">
-        <div className="hero-art-ring hero-art-ring-outer" />
-        <div className="hero-art-ring hero-art-ring-inner" />
-        <div className="hero-art-core"><span>PS</span></div>
-        <i className="hero-art-spark hero-art-spark-one" />
-        <i className="hero-art-spark hero-art-spark-two" />
-      </div>
-
-      {/* big bg text */}
-      <div
-        style={{
-          position:      "absolute",
-          top:           "50%",
-          right:         "-2%",
-          transform:     "translateY(-50%)",
-          fontFamily:    "Syne, sans-serif",
-          fontSize:      "32vw",
-          fontWeight:    800,
-          color:         "var(--text)",
-          lineHeight:    1,
-          pointerEvents: "none",
-          userSelect:    "none",
-          letterSpacing: "-0.05em",
-          zIndex:        0,
-          opacity:       0.035,
-        }}
-      >
-        FS
+      <div aria-hidden="true" className="hero-light-field">
+        <div className="hero-light-beam" />
+        <div className="hero-light-line" />
       </div>
 
       <div style={{ position: "relative", zIndex: 1 }}>
