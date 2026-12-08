@@ -46,6 +46,8 @@ export default function Hero() {
       }}
     >
       <div aria-hidden="true" className="hero-light-field">
+        <div className="hero-backdrop" />
+        <div className="hero-film" />
         <div className="hero-light-beam" />
         <div className="hero-light-line" />
       </div>
@@ -62,7 +64,7 @@ export default function Hero() {
             marginBottom:  "1.5rem",
           }}
         >
-          // full-stack developer — 2026
+          FULL-STACK DEVELOPER <span aria-hidden="true">/</span> DIGITAL EXPERIENCES
         </p>
 
         {/* title */}
