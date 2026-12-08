@@ -54,7 +54,7 @@ section { padding: 7rem 3rem; }
 .hero-light-field { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .hero-backdrop {
   position: absolute; inset: -2%;
-  background: url("https://images.unsplash.com/photo-1753545975907-dcb51efdd0d5?auto=format&fit=crop&w=2400&q=82") center 52% / cover no-repeat;
+  background: url("https://images.unsplash.com/photo-1794908471673-651c8f9048ac?auto=format&fit=crop&w=2400&q=82") center 52% / cover no-repeat;
   filter: saturate(.78) brightness(.68);
   transform: scale(1.035);
   animation: heroDrift 28s ease-in-out infinite alternate;
@@ -107,7 +107,7 @@ section { padding: 7rem 3rem; }
 .about-cinema, .contact-cinema { position: relative; isolation: isolate; overflow: hidden; color: #f4f1e9; background: #11100f; }
 .about-cinema { min-height: 105svh; padding: 2rem 4rem 2.3rem; }
 .about-scene, .contact-scene { position: absolute; inset: -2%; z-index: -1; background-position: center; background-size: cover; animation: sceneDrift 30s ease-in-out infinite alternate; }
-.about-scene { background-image: linear-gradient(90deg, rgba(9,9,8,.9) 0%, rgba(9,9,8,.76) 35%, rgba(9,9,8,.22) 76%, rgba(9,9,8,.2)), linear-gradient(0deg, rgba(8,8,7,.9), transparent 54%, rgba(8,8,7,.2)), url("https://images.unsplash.com/photo-1719400471588-575b23e27bd7?auto=format&fit=crop&w=2400&q=82"); filter: saturate(.72); }
+.about-scene { background-image: linear-gradient(90deg, rgba(9,9,8,.9) 0%, rgba(9,9,8,.76) 35%, rgba(9,9,8,.22) 76%, rgba(9,9,8,.2)), linear-gradient(0deg, rgba(8,8,7,.9), transparent 54%, rgba(8,8,7,.2)), url("https://images.unsplash.com/photo-1756830231350-3b501f63c5c1?auto=format&fit=crop&w=2400&q=82"); filter: saturate(.72); }
 .about-cinema-content { position: relative; display: flex; min-height: calc(105svh - 4.3rem); flex-direction: column; justify-content: space-between; }
 .about-main { position: relative; z-index: 1; margin: 8vh 0 6vh; }
 .about-overline, .contact-overline { margin-bottom: 1rem; color: rgba(255,255,255,.66); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
