@@ -7,15 +7,15 @@ import type { Stat } from "@/types";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const stack: string[] = [
-  "React", "Next.js", "Node.js","Express.js","JavaScript", "PostgreSQL",
-  "TypeScript", "GSAP", "Docker", "Go(learning)", "MongoDB", "Tailwind",
+const stack = [
+  "React", "Next.js", "Node.js", "Express.js", "JavaScript", "PostgreSQL",
+  "TypeScript", "GSAP", "Docker", "Go (learning)", "MongoDB", "Tailwind",
 ];
 
 const stats: Stat[] = [
   { label: "projects built", value: "10+" },
-  { label: "years building",   value: "2"   },
-  { label: "cups of coffee",     value: "∞"   },
+  { label: "years building", value: "2" },
+  { label: "cups of coffee", value: "∞" },
 ];
 
 export default function About() {
@@ -23,145 +23,72 @@ export default function About() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-
-      // title
       gsap.from(".about-title", {
-        scrollTrigger: { trigger: sectionRef.current, start: "top 75%" },
-        y: 60, opacity: 0, duration: 1, ease: "power3.out",
+        scrollTrigger: { trigger: sectionRef.current, start: "top 68%" },
+        y: 48, opacity: 0, duration: 1, ease: "power3.out",
       });
-
-      // paragraphs stagger
-      gsap.from(".about-para", {
-        scrollTrigger: { trigger: sectionRef.current, start: "top 65%" },
-        y: 30, opacity: 0, stagger: 0.15, duration: 0.7, ease: "power3.out",
+      gsap.from(".about-copy, .about-stack, .about-visual", {
+        scrollTrigger: { trigger: sectionRef.current, start: "top 58%" },
+        y: 28, opacity: 0, stagger: 0.12, duration: 0.8, ease: "power3.out",
       });
-
-      // stack tags stagger
-      gsap.from(".stack-tag", {
-        scrollTrigger: { trigger: ".stack-wrap", start: "top 85%" },
-        y: 20, opacity: 0, stagger: 0.04, duration: 0.45, ease: "power2.out",
+      gsap.from(".about-stat", {
+        scrollTrigger: { trigger: ".about-stats", start: "top 82%" },
+        y: 20, opacity: 0, stagger: 0.1, duration: 0.65, ease: "power3.out",
       });
-
-      // stats slide in
-      gsap.from(".stat-item", {
-        scrollTrigger: { trigger: ".stats-wrap", start: "top 80%" },
-        x: 40, opacity: 0, stagger: 0.12, duration: 0.7, ease: "power3.out",
-      });
-
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section
-      id="about"
-      ref={sectionRef}
-      style={{ borderTop: "1px solid var(--border-col)", padding: "7rem 3rem" }}
-    >
-      {/* label */}
-      <p style={{
-        fontSize: "11px", letterSpacing: "0.15em",
-        color: "var(--accent)", textTransform: "uppercase",
-        marginBottom: "3rem", display: "flex", alignItems: "center", gap: "1rem",
-      }}>
-        <span style={{ display: "block", width: "30px", height: "1px", background: "var(--accent)" }} />
-        About
-      </p>
+    <section id="about" ref={sectionRef} className="about-section">
+      <p className="section-kicker about-kicker"><span /> A little about me</p>
 
-      <div 
-        className="about-grid"
-        style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4rem", alignItems: "start" }}>
-
-        {/* left */}
-        <div>
-          <h2
-            className="about-title"
-            style={{
-              fontFamily: "Syne, sans-serif",
-              fontSize: "clamp(2rem, 4vw, 3.5rem)",
-              fontWeight: 700,
-              lineHeight: 1.1,
-              letterSpacing: "-0.02em",
-              marginBottom: "2rem",
-            }}
-          >
-            Code is my<br />
-            <span style={{ color: "var(--accent)" }}>craft.</span>
+      <div className="about-editorial">
+        <div className="about-story">
+          <h2 className="about-title">
+            I build<br />
+            <span>with intention.</span>
           </h2>
 
-          <p className="about-para" style={{ color: "var(--muted)", lineHeight: 1.9, marginBottom: "1.2rem" }}>
-            Hey, I'm Priyanshu — a 3rd year IT student from India.
-            I'm a full-stack developer who obsesses over details —
-            clean architecture on the backend, pixel-perfect UI on the front.
-          </p>
-          <p className="about-para" style={{ color: "var(--muted)", lineHeight: 1.9, marginBottom: "2rem" }}>
-            Currently diving deep into system design & infra —
-            making the boring stuff fun, one distributed system at a time.
+          <div className="about-copy">
+            <p>
+              Hey, I&apos;m Priyanshu — a third-year IT student from India and a
+              full-stack developer who cares about how every detail feels.
+            </p>
+            <p>
+              From clean systems behind the scenes to thoughtful motion on the
+              screen, I like making useful things feel a little more alive.
+              Lately, I&apos;ve been exploring system design and infrastructure.
+            </p>
+          </div>
 
-          </p>
-
-          {/* stack */}
-          <div className="stack-wrap" style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-            {stack.map((tech) => (
-              <span
-                key={tech}
-                className="stack-tag"
-                data-hover
-                style={{
-                  padding:       "5px 14px",
-                  border:        "1px solid var(--border-col)",
-                  borderRadius:  "2px",
-                  fontSize:      "12px",
-                  color:         "var(--muted)",
-                  transition:    "border-color 0.2s, color 0.2s",
-                  cursor:        "none",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = "var(--accent)";
-                  e.currentTarget.style.color = "var(--accent)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = "var(--border-col)";
-                  e.currentTarget.style.color = "var(--muted)";
-                }}
-              >
-                {tech}
-              </span>
-            ))}
+          <div className="about-stack">
+            <span className="about-stack-label">TOOLS I REACH FOR</span>
+            <div className="stack-list">
+              {stack.map((tech) => <span key={tech} className="stack-tag">{tech}</span>)}
+            </div>
           </div>
         </div>
 
-        {/* right — stats */}
-        <div className="stats-wrap">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="stat-item"
-              style={{
-                padding:        "1.5rem 0",
-                borderBottom:   "1px solid var(--border-col)",
-                display:        "flex",
-                justifyContent: "space-between",
-                alignItems:     "baseline",
-              }}
-            >
-              <span style={{ fontSize: "12px", color: "var(--muted)", letterSpacing: "0.05em" }}>
-                {stat.label}
-              </span>
-              <span style={{
-                fontFamily:    "Syne, sans-serif",
-                fontSize:      "3rem",
-                fontWeight:    800,
-                color:         "var(--accent)",
-                letterSpacing: "-0.03em",
-              }}>
-                {stat.value}
-              </span>
-            </div>
-          ))}
-        </div>
+        <figure className="about-visual">
+          <div className="about-photo" role="img" aria-label="A quiet, sunlit architectural interior" />
+          <span className="about-photo-index">01 <i /> FIELD</span>
+          <figcaption>
+            <span>Curiosity, in every detail.</span>
+            <span>DESIGN NOTES — 01</span>
+          </figcaption>
+        </figure>
+      </div>
 
+      <div className="about-stats">
+        {stats.map((stat, i) => (
+          <div className="about-stat" key={stat.label}>
+            <span className="about-stat-index">0{i + 1}</span>
+            <span className="about-stat-value">{stat.value}</span>
+            <span className="about-stat-label">{stat.label}</span>
+          </div>
+        ))}
       </div>
     </section>
   );
